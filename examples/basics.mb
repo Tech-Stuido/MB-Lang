@@ -1,0 +1,20 @@
+let score = 84
+if score >= 80 {
+    say("Great result")
+} else {
+    say("Keep practicing")
+}
+
+fn square(x) {
+    return x * x
+}
+say("12 squared =", square(12))
+
+let n = 1
+while n <= 3 {
+    say("Loop", n)
+    n = n + 1
+}
+
+let names = ["Ada", "Grace", "Manav"]
+say("First name:", names[0])
