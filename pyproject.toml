@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mb-lang"
+version = "0.1.0"
+description = "An experimental universal programming language"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "MB Lang contributors"}]
+
+[project.scripts]
+mb = "mblang.cli:main"
+
+[tool.setuptools]
+packages = ["mblang"]
