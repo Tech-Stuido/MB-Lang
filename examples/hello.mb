@@ -1,0 +1,4 @@
+# The first MB Lang program
+let language = "MB Lang"
+say("Hello from", language)
+say("One language. Many kinds of software.")
