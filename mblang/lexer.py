@@ -11,18 +11,19 @@ class Token:
 class LexError(Exception):
     pass
 
-_PATTERN = re.compile(r"""(?P<SPACE>[ \\t\\r]+)|(?P<NEWLINE>\\n)|(?P<COMMENT>\\#.*)|(?P<NUMBER>\\d+(?:\\.\\d+)?)|(?P<STRING>"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*')|(?P<OP>==|!=|<=|>=|&&|\\|\\||[+*/%<>=!-])|(?P<PUNCT>[(){}\\[\\],;])|(?P<IDENT>[A-Za-z_][A-Za-z0-9_]*)""")
+_PATTERN = re.compile(r"""(?P<SPACE>[ \t\r]+)|(?P<NEWLINE>\n)|(?P<COMMENT>\#.*)|(?P<NUMBER>\d+(?:\.\d+)?)|(?P<STRING>"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(?P<OP>==|!=|<=|>=|&&|\|\||[+*/%<>=!-])|(?P<PUNCT>[(){}\[\],;])|(?P<IDENT>[A-Za-z_][A-Za-z0-9_]*)""")
 _KEYWORDS = {"let", "if", "else", "while", "fn", "return", "true", "false", "null", "and", "or", "not"}
 
 def tokenize(source):
     out, pos, line, col = [], 0, 1, 1
     while pos < len(source):
-        m = _PATTERN.match(source, pos)
-        if not m:
+        match = _PATTERN.match(source, pos)
+        if not match:
             raise LexError(f"Unexpected character {source[pos]!r} at line {line}, column {col}")
-        kind, raw = m.lastgroup, m.group()
+        kind, raw = match.lastgroup, match.group()
         if kind == "NEWLINE":
-            out.append(Token(kind, raw, line, col)); line += 1; col = 1
+            out.append(Token(kind, raw, line, col))
+            line, col = line + 1, 1
         else:
             if kind not in ("SPACE", "COMMENT"):
                 if kind == "NUMBER":
@@ -36,6 +37,6 @@ def tokenize(source):
                     kind = raw.upper()
                 out.append(Token(kind, value, line, col))
             col += len(raw)
-        pos = m.end()
+        pos = match.end()
     out.append(Token("EOF", None, line, col))
     return out
