@@ -1,0 +1,5 @@
+# Optional example. Requires Ollama running locally.
+# Download a model first: ollama pull qwen2.5:0.5b
+let prompt = "Explain what a programming language interpreter does."
+let answer = ask_ai(prompt, "qwen2.5:0.5b")
+say(answer)
